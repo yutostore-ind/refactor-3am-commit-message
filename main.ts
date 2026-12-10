@@ -26,6 +26,15 @@ if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must stay one line");
 }
 
+// Third validation pass: the line must be exactly one sentence —
+// reject a second sentence hiding after a full stop, and reject a
+// trailing full stop that would make the commit message read as two
+// fragments. The line as written ends without punctuation on purpose:
+// a commit subject line, not a paragraph.
+if (line.includes(". ") || line.endsWith(".")) {
+  throw new Error("entry line must be exactly one sentence");
+}
+
 // Second validation pass: reject tabs and double spaces, and reject a
 // line whose trimmed form differs from the line itself (leading or
 // trailing whitespace). Rewrite the stored line only if a fixable
